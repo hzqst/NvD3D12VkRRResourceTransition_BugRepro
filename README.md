@@ -146,6 +146,7 @@ The result isolates a problem in DLSS-RR's Vulkan path on this setup. It does no
 NGX core is responsible, or which other GPUs, drivers and DLSS versions are affected.
 
 Originally found through DiligentCore's `RayReconstructionTest.EvaluateAndReadback` in Vulkan mode. That test runs
-DLSS-RR with the validation layer and treats validation errors as failures. Application-side handling: the test ignores
+DLSS-RR with the validation layer and treats validation errors as failures. Application-side handling
+([DiligentCore commit](https://github.com/hzqst/DiligentCore/commit/138ac7742586155a5571e43643035ebc544d7b82)): the test ignores
 exactly this message, the VUID combined with the `nv.ngx.dlssd.resource` object and the `GENERAL`/`UNDEFINED` layout
 pair, while all other validation errors still fail it.
